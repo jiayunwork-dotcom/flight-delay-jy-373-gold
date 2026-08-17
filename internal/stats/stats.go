@@ -75,11 +75,8 @@ func ByRoute(flights []parse.Flight) map[string]RouteStat {
 			onTime[key]++
 		}
 	}
-	var out map[string]RouteStat
+	out := make(map[string]RouteStat, len(counts))
 	for key, c := range counts {
-		if out == nil {
-			out = make(map[string]RouteStat, len(counts))
-		}
 		out[key] = RouteStat{
 			Mean:       sums[key] / float64(c),
 			Count:      c,
